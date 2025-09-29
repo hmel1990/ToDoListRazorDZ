@@ -18,6 +18,10 @@ namespace ToDoListRazorDZ.Pages
         [BindProperty]
         public ToDoTask NewTask { get; set; }
 
+        [BindProperty]
+        public string Update { get; set; }
+
+
         public IList<ToDoTask> Tasks { get; set; }
 
         public async Task OnGetAsync()
@@ -57,6 +61,21 @@ namespace ToDoListRazorDZ.Pages
                 await _context.SaveChangesAsync();
             }
             return RedirectToPage();
+        }
+
+        public async Task<IActionResult> OnPostEditAsync(int taskId)
+        {
+            var taskToUpdate = await _context.Tasks.FindAsync(taskId);
+
+            if (taskToUpdate != null)
+            {
+                taskToUpdate.Description = Update;
+            }
+
+            await _context.SaveChangesAsync();
+
+            return RedirectToPage();
+
         }
     }
 }
